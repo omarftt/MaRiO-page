@@ -34,7 +34,13 @@
 <link rel="stylesheet" href="static/css/bulma.min.css">
 <link rel="stylesheet" href="static/css/index.css">
 <link rel="stylesheet" href="static/css/mario.css">
+<link rel="stylesheet" href="static/css/mario-interactive.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script defer src="static/js/viewer3d.js"></script>
 <script defer src="static/js/mario.js"></script>
+<script defer src="static/js/results.js"></script>
+<script defer src="static/js/augment.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#motivation">Skip to content</a>
@@ -125,6 +131,7 @@
           <li>Move forward, turn right, move backward, turn right</li>
           <li>Turn around, move backward, turn right, move forward</li>
         </ol>
+        <p class="teaser-note" aria-live="polite">Pick an answer, using only the three views.</p>
       </div>
 
       <figcaption>
@@ -173,14 +180,33 @@
     </div>
 
     <figure class="table-figure">
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><div class="hl-frame">
-        <picture>
-          <source srcset="static/images/tables/table1_comparison.webp" type="image/webp">
-          <img src="static/images/tables/table1_comparison.png" width="2400" height="786" loading="lazy"
-               alt="Comparison table. MaRiO is the only benchmark listed that is multi-agent, has independent camera geometry and provides nothing beyond RGB.">
-        </picture>
-        <span class="row-outline" style="left:0.3%; top:87.4%; width:99.4%; height:9.4%"></span>
-      </div></div>
+      <div class="cfilter" role="group" aria-label="Highlight benchmarks"><span>Highlight benchmarks that are:</span>
+        <button type="button" data-col="1" aria-pressed="false">Multi-view</button>
+        <button type="button" data-col="2" aria-pressed="false">Multi-agent</button>
+        <button type="button" data-col="3" aria-pressed="false">Static perception</button>
+        <button type="button" data-col="4" aria-pressed="false">Compositional</button></div>
+      <div class="table-scroll table-card" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns">
+        <table class="ctable">
+          <thead>
+            <tr><th></th><th colspan="2">Setup</th><th colspan="4">Reasoning Requirement</th><th></th></tr>
+            <tr><th>Benchmark</th><th data-c="1">MV</th><th data-c="2">MA</th><th data-c="3">Perc.</th><th data-c="4">Comp.</th><th>Cam. Geom.</th><th>Aux. Info.</th><th>Reasoning Challenge</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VSR</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td>-</td><td>None</td><td class="chal">Spatial relation</td></tr>
+            <tr><td>Winoground</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td>-</td><td>Attribute tag</td><td class="chal">Compositionality</td></tr>
+            <tr><td>GeoMeter</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td>-</td><td>None</td><td class="chal">Depth perception</td></tr>
+            <tr><td>OmniSpatial</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td>-</td><td>None</td><td class="chal">Cognitive spatial reasoning</td></tr>
+            <tr><td>ScanQA</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td>-</td><td>Point Clouds</td><td class="chal">3D scene understanding</td></tr>
+            <tr><td>3DSRBench</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td>Provided</td><td>None</td><td class="chal">3D spatial reasoning</td></tr>
+            <tr><td>ViewSpatial</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td>Provided</td><td>3D Coord.</td><td class="chal">3D scene understanding</td></tr>
+            <tr><td>SpinBench</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td>Provided</td><td>Cam. Intrinsics</td><td class="chal">Spatial transformation</td></tr>
+            <tr><td>All-Angles</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td>Provided</td><td>Cam. Intrinsics</td><td class="chal">Cross-view correspondence</td></tr>
+            <tr><td>VSI-Bench</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td>Provided</td><td>None</td><td class="chal">Visual-spatial intelligence</td></tr>
+            <tr><td>MMSI-Bench</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td>Provided</td><td>None</td><td class="chal">Multi-image spatial reasoning</td></tr>
+            <tr class="ours"><td>MaRiO (Ours)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td>Not Provided</td><td>None</td><td class="chal">Cross-agent correspondence</td></tr>
+          </tbody>
+        </table>
+      </div>
       <figcaption>
         <strong>Comparison of MaRiO with existing visual reasoning benchmarks.</strong> MV and MA respectively
         denote Multi-view and Multi-agent. Perc. and Comp. respectively refer to static perception and
@@ -246,13 +272,11 @@
     </div>
 
     <figure class="table-figure">
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><div class="hl-frame narrow" style="--w:550px">
-        <picture>
-          <source srcset="static/images/tables/table2_results.webp" type="image/webp">
-          <img src="static/images/tables/table2_results.png" width="2400" height="2420" loading="lazy"
-               alt="Zero-shot accuracy of 23 models on the five tasks. Human evaluators score 73.2 overall and the best model 55.7.">
-        </picture>
-      </div></div>
+      <div class="results-widget" id="results-widget"><p class="loading">Loading results…</p></div>
+      <div class="r-fallback" hidden><div class="hl-frame narrow" style="--w:550px">
+        <img src="static/images/tables/table2_results.png" width="2400" height="2420" loading="lazy"
+             alt="Zero-shot accuracy of 23 models on the five tasks. Human evaluators score 73.2 overall and the best model 55.7."></div></div>
+      <p class="caption">Click a model to pin its five task scores against humans and chance; switch to the table to sort by any column.</p>
       <figcaption>
         <strong>Zero-shot performance of multi-agent collaborative reasoning on MaRiO.</strong> Dist.: Distance
         awareness, Ego.: Egocentric motion, Nav.: Navigation, Occ.: Occlusion, and Rel.: Relative position.
@@ -328,9 +352,27 @@
         <figcaption class="acap"><b>(b)</b> Denser depth structure does not help, and most models do worse</figcaption>
       </figure>
       <figure class="aitem wide">
-        <div class="fig-scroll" tabindex="0" role="region" aria-label="Chart, scroll sideways to see all of it">
-        <picture><source srcset="static/images/tables/table3_human.webp" type="image/webp">
-        <img src="static/images/tables/table3_human.png" width="2000" height="453" loading="lazy" alt="Left, the 23 incorrect human responses by type, with 13 of them direction confusions. Right, human against Gemini-2.5-Pro correctness on the same 81 questions."></picture>
+        <div class="htables">
+          <table>
+            <thead><tr><th>Type of Incorrect Response</th><th>Count</th></tr></thead>
+            <tbody>
+              <tr><td>Rotated, mirrored, reversed, or reordered direction</td><td><span class="mini" style="width:78px"></span>13</td></tr>
+              <tr><td>Miscounted, misidentified, or misjudged proximity</td><td><span class="mini" style="width:42px"></span>7</td></tr>
+              <tr><td>Missed the &ldquo;none / not visible&rdquo; option</td><td><span class="mini" style="width:12px"></span>2</td></tr>
+              <tr><td>Selected &ldquo;neither can reach&rdquo; despite a valid route</td><td><span class="mini" style="width:6px"></span>1</td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td>23</td></tr></tfoot>
+            <caption>(a) Audit of incorrect human responses across 21 questions.</caption>
+          </table>
+          <table>
+            <thead><tr><th></th><th>Gem.&nbsp;Corr.</th><th>Gem.&nbsp;Incorr.</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr><td>All eval. correct</td><td>41</td><td>19</td><td>60</td></tr>
+              <tr><td>&ge;1 eval. incorrect</td><td>11</td><td>10</td><td>21</td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td>52</td><td>29</td><td>81</td></tr></tfoot>
+            <caption>(b) Human and Gemini-2.5-Pro correctness on the same 81 questions.</caption>
+          </table>
         </div>
         <figcaption class="acap"><b>(c)</b> Humans reach 73.2 percent, missing mostly on direction</figcaption>
       </figure>
@@ -345,6 +387,9 @@
       <h2>Geometry-guided view augmentation</h2>
     </div>
 
+    <div class="live-card" id="aug-live"><p class="loading">Loading the live pipeline…</p></div>
+    <p class="caption">Geometry-guided view synthesis, in four stages, run live on the example from the paper's figure and on two more scenes. Pick a scene and a stage, and drag the 3D view.</p>
+    <details class="paper-fig"><summary>Show the figure from the paper</summary>
     <ol class="pipeline">
       <li>
         <p class="step-title"><span class="n">1</span> Agent views</p>
@@ -372,15 +417,13 @@
       </li>
     </ol>
     <p class="caption">Geometry-guided view synthesis, in four stages.</p>
+    </details>
 
     <figure class="table-figure">
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scroll sideways to see all columns"><div class="hl-frame narrow" style="--w:471px">
-        <picture>
-          <source srcset="static/images/tables/table4_synthetic.webp" type="image/webp">
-          <img src="static/images/tables/table4_synthetic.png" width="2056" height="1475" loading="lazy"
-               alt="Four models before and after adding synthetic views, with the change on each task. Qwen2.5-VL-7B gains 1.1 overall, LLaVA-Video-7B and VLM-3R-7B are roughly flat, and VST-7B-RL drops 1.9.">
-        </picture>
-      </div></div>
+      <div class="results-widget" id="aug-widget"><p class="loading">Loading results…</p></div>
+      <div class="r-fallback" hidden><div class="hl-frame narrow" style="--w:471px">
+        <img src="static/images/tables/table4_synthetic.png" width="2056" height="1475" loading="lazy"
+             alt="Four models before and after adding synthetic views, with the change on each task."></div></div>
       <figcaption><strong>Performance of synthetic view augmentations.</strong> Improvements after adding synthetic views
         and best overall gain are highlighted.</figcaption>
     </figure>
@@ -415,6 +458,8 @@
     </div>
   </div></div></div>
 </footer>
+
+<dialog id="lightbox" aria-label="Enlarged figure"><div class="lb-inner"><button type="button" class="lb-close">Close</button><img alt=""><p></p></div></dialog>
 
 </body>
 </html>

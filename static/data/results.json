@@ -1,0 +1,640 @@
+{
+ "source": "arXiv 2611.10344 LaTeX (tables/main_results_body.tex, sections/6_method.tex)",
+ "columns": [
+  "ego",
+  "nav",
+  "dist",
+  "occ",
+  "rel",
+  "overall",
+  "avg"
+ ],
+ "main": [
+  {
+   "model": "Human Evaluators",
+   "group": "Reference",
+   "ego": 64.7,
+   "nav": 68.8,
+   "dist": 86.7,
+   "occ": 77.8,
+   "rel": 68.8,
+   "overall": 73.2,
+   "avg": 73.3,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Random Choice",
+   "group": "Reference",
+   "ego": 21.7,
+   "nav": 24.9,
+   "dist": 22.1,
+   "occ": 26.5,
+   "rel": 25.3,
+   "overall": 23.9,
+   "avg": 24.1,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "GPT 4o",
+   "group": "Proprietary Models",
+   "ego": 26.4,
+   "nav": 41.8,
+   "dist": 43.7,
+   "occ": 51.1,
+   "rel": 34.1,
+   "overall": 38.3,
+   "avg": 39.4,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "GPT 5.1",
+   "group": "Proprietary Models",
+   "ego": 32.3,
+   "nav": 43.9,
+   "dist": 47.4,
+   "occ": 53.6,
+   "rel": 55.9,
+   "overall": 45.2,
+   "avg": 46.6,
+   "marks": {
+    "ego": "sU",
+    "nav": "",
+    "dist": "s",
+    "occ": "sU",
+    "rel": "sU",
+    "overall": "sU",
+    "avg": "sU"
+   }
+  },
+  {
+   "model": "Gemini-2.5-Flash",
+   "group": "Proprietary Models",
+   "ego": 31.2,
+   "nav": 44.7,
+   "dist": 46.9,
+   "occ": 49.4,
+   "rel": 46.3,
+   "overall": 42.8,
+   "avg": 43.7,
+   "marks": {
+    "ego": "",
+    "nav": "sU",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Gemini-2.5-Pro",
+   "group": "Proprietary Models",
+   "ego": 49.5,
+   "nav": 52.1,
+   "dist": 58.4,
+   "occ": 60.3,
+   "rel": 63.4,
+   "overall": 55.7,
+   "avg": 56.7,
+   "marks": {
+    "ego": "bB",
+    "nav": "bB",
+    "dist": "bB",
+    "occ": "bB",
+    "rel": "bB",
+    "overall": "bB",
+    "avg": "bB"
+   }
+  },
+  {
+   "model": "Spatial-MLLM-4B",
+   "group": "Open-Source Spatial Models",
+   "ego": 28.8,
+   "nav": 32.5,
+   "dist": 45.2,
+   "occ": 40.6,
+   "rel": 37.4,
+   "overall": 35.9,
+   "avg": 36.9,
+   "marks": {
+    "ego": "s",
+    "nav": "s",
+    "dist": "b",
+    "occ": "s",
+    "rel": "",
+    "overall": "s",
+    "avg": "s"
+   }
+  },
+  {
+   "model": "VST-7B-RL",
+   "group": "Open-Source Spatial Models",
+   "ego": 28.3,
+   "nav": 32.8,
+   "dist": 41.6,
+   "occ": 38.9,
+   "rel": 38.3,
+   "overall": 35.1,
+   "avg": 36.0,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "s",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "VLM-3R-7B",
+   "group": "Open-Source Spatial Models",
+   "ego": 31.4,
+   "nav": 32.9,
+   "dist": 44.4,
+   "occ": 40.8,
+   "rel": 44.0,
+   "overall": 37.7,
+   "avg": 38.7,
+   "marks": {
+    "ego": "b",
+    "nav": "b",
+    "dist": "s",
+    "occ": "b",
+    "rel": "b",
+    "overall": "b",
+    "avg": "b"
+   }
+  },
+  {
+   "model": "Qwen2-VL-2B-Instruct",
+   "group": "Open-Source General Models",
+   "ego": 29.0,
+   "nav": 36.1,
+   "dist": 45.6,
+   "occ": 44.1,
+   "rel": 39.2,
+   "overall": 37.8,
+   "avg": 38.8,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Qwen2-VL-7B-Instruct",
+   "group": "Open-Source General Models",
+   "ego": 31.4,
+   "nav": 40.2,
+   "dist": 49.8,
+   "occ": 49.5,
+   "rel": 45.3,
+   "overall": 42.0,
+   "avg": 43.2,
+   "marks": {
+    "ego": "b",
+    "nav": "s",
+    "dist": "bU",
+    "occ": "s",
+    "rel": "b",
+    "overall": "b",
+    "avg": "b"
+   }
+  },
+  {
+   "model": "Qwen2.5-VL-3B-Instruct",
+   "group": "Open-Source General Models",
+   "ego": 31.3,
+   "nav": 40.1,
+   "dist": 46.7,
+   "occ": 45.6,
+   "rel": 43.4,
+   "overall": 40.8,
+   "avg": 41.4,
+   "marks": {
+    "ego": "s",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "s",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Qwen2.5-VL-7B-Instruct",
+   "group": "Open-Source General Models",
+   "ego": 30.6,
+   "nav": 32.7,
+   "dist": 47.5,
+   "occ": 49.3,
+   "rel": 42.9,
+   "overall": 38.9,
+   "avg": 40.6,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "LLaVa-onevision-qwen2-7B",
+   "group": "Open-Source General Models",
+   "ego": 30.0,
+   "nav": 37.0,
+   "dist": 45.6,
+   "occ": 45.9,
+   "rel": 41.9,
+   "overall": 39.0,
+   "avg": 40.1,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "LLaVA-Video-7B",
+   "group": "Open-Source General Models",
+   "ego": 25.6,
+   "nav": 31.3,
+   "dist": 40.5,
+   "occ": 36.5,
+   "rel": 32.7,
+   "overall": 32.6,
+   "avg": 33.3,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "LLaVA-NeXT-Video-7B",
+   "group": "Open-Source General Models",
+   "ego": 24.5,
+   "nav": 29.5,
+   "dist": 39.8,
+   "occ": 34.7,
+   "rel": 37.5,
+   "overall": 32.4,
+   "avg": 33.2,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "InternVL3-2B",
+   "group": "Open-Source General Models",
+   "ego": 29.2,
+   "nav": 32.9,
+   "dist": 37.9,
+   "occ": 39.7,
+   "rel": 33.6,
+   "overall": 34.0,
+   "avg": 34.7,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "InternVL3-8B",
+   "group": "Open-Source General Models",
+   "ego": 23.9,
+   "nav": 34.5,
+   "dist": 46.9,
+   "occ": 44.3,
+   "rel": 40.7,
+   "overall": 36.7,
+   "avg": 38.1,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "MiniCPM-V-2.6",
+   "group": "Open-Source General Models",
+   "ego": 27.1,
+   "nav": 30.4,
+   "dist": 48.3,
+   "occ": 44.8,
+   "rel": 38.8,
+   "overall": 36.4,
+   "avg": 37.9,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Molmo-7B-D",
+   "group": "Open-Source General Models",
+   "ego": 25.3,
+   "nav": 37.7,
+   "dist": 32.0,
+   "occ": 36.0,
+   "rel": 31.2,
+   "overall": 32.3,
+   "avg": 32.4,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "mPLUG-Owl3-7B",
+   "group": "Open-Source General Models",
+   "ego": 27.5,
+   "nav": 37.7,
+   "dist": 42.2,
+   "occ": 42.9,
+   "rel": 38.3,
+   "overall": 36.9,
+   "avg": 37.7,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "VILA1.5-7B",
+   "group": "Open-Source General Models",
+   "ego": 28.1,
+   "nav": 32.5,
+   "dist": 41.3,
+   "occ": 39.7,
+   "rel": 37.5,
+   "overall": 34.9,
+   "avg": 35.8,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Ovis2.5-9B",
+   "group": "Open-Source General Models",
+   "ego": 27.1,
+   "nav": 41.7,
+   "dist": 49.0,
+   "occ": 53.2,
+   "rel": 42.5,
+   "overall": 41.2,
+   "avg": 42.7,
+   "marks": {
+    "ego": "",
+    "nav": "b",
+    "dist": "s",
+    "occ": "b",
+    "rel": "",
+    "overall": "s",
+    "avg": "s"
+   }
+  },
+  {
+   "model": "Oryx-7B",
+   "group": "Open-Source General Models",
+   "ego": 24.3,
+   "nav": 30.8,
+   "dist": 32.8,
+   "occ": 32.0,
+   "rel": 29.7,
+   "overall": 29.6,
+   "avg": 29.9,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  },
+  {
+   "model": "Phi-3.5-Vision-Instruct-4B",
+   "group": "Open-Source General Models",
+   "ego": 27.3,
+   "nav": 31.9,
+   "dist": 36.6,
+   "occ": 37.2,
+   "rel": 31.4,
+   "overall": 32.3,
+   "avg": 32.9,
+   "marks": {
+    "ego": "",
+    "nav": "",
+    "dist": "",
+    "occ": "",
+    "rel": "",
+    "overall": "",
+    "avg": ""
+   }
+  }
+ ],
+ "augmentation": [
+  {
+   "model": "VST-7B-RL",
+   "group": "Spatial Models",
+   "base": {
+    "ego": 28.3,
+    "nav": 32.8,
+    "dist": 41.6,
+    "occ": 38.9,
+    "rel": 38.3,
+    "overall": 35.1,
+    "avg": 36.0
+   },
+   "syn": {
+    "ego": 29.0,
+    "nav": 35.4,
+    "dist": 25.0,
+    "occ": 36.1,
+    "rel": 41.5,
+    "overall": 33.2,
+    "avg": 33.4
+   },
+   "delta": {
+    "ego": 0.7,
+    "nav": 2.6,
+    "dist": -16.6,
+    "occ": -2.8,
+    "rel": 3.2,
+    "overall": -1.9,
+    "avg": -2.6
+   }
+  },
+  {
+   "model": "VLM-3R-7B",
+   "group": "Spatial Models",
+   "base": {
+    "ego": 31.4,
+    "nav": 32.9,
+    "dist": 44.4,
+    "occ": 40.8,
+    "rel": 44.0,
+    "overall": 37.7,
+    "avg": 38.7
+   },
+   "syn": {
+    "ego": 31.9,
+    "nav": 32.6,
+    "dist": 43.8,
+    "occ": 39.4,
+    "rel": 46.0,
+    "overall": 37.8,
+    "avg": 38.7
+   },
+   "delta": {
+    "ego": 0.5,
+    "nav": -0.3,
+    "dist": -0.6,
+    "occ": -1.4,
+    "rel": 2.0,
+    "overall": 0.1,
+    "avg": 0.0
+   }
+  },
+  {
+   "model": "LLaVA-Video-7B",
+   "group": "General Models",
+   "base": {
+    "ego": 25.6,
+    "nav": 31.3,
+    "dist": 40.5,
+    "occ": 36.5,
+    "rel": 32.7,
+    "overall": 32.6,
+    "avg": 33.3
+   },
+   "syn": {
+    "ego": 24.7,
+    "nav": 32.9,
+    "dist": 40.2,
+    "occ": 33.6,
+    "rel": 35.6,
+    "overall": 32.9,
+    "avg": 33.4
+   },
+   "delta": {
+    "ego": -0.9,
+    "nav": 1.6,
+    "dist": -0.3,
+    "occ": -2.9,
+    "rel": 2.9,
+    "overall": 0.3,
+    "avg": 0.1
+   }
+  },
+  {
+   "model": "Qwen2.5-VL-7B",
+   "group": "General Models",
+   "base": {
+    "ego": 30.6,
+    "nav": 32.7,
+    "dist": 47.5,
+    "occ": 49.3,
+    "rel": 42.9,
+    "overall": 38.9,
+    "avg": 40.6
+   },
+   "syn": {
+    "ego": 30.6,
+    "nav": 33.3,
+    "dist": 45.2,
+    "occ": 53.8,
+    "rel": 46.8,
+    "overall": 40.0,
+    "avg": 41.9
+   },
+   "delta": {
+    "ego": 0.0,
+    "nav": 0.6,
+    "dist": -2.3,
+    "occ": 4.5,
+    "rel": 3.9,
+    "overall": 1.1,
+    "avg": 1.3
+   }
+  }
+ ]
+}

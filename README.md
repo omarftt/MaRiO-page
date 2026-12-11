@@ -22,15 +22,25 @@ Then open http://localhost:8000.
 ```
 index.html
 static/
-  css/     mario.css is the only custom stylesheet; the rest come with the template
-  js/      mario.js builds the example explorer
-  data/    examples.json, the questions the explorer shows
+  css/     mario.css and mario-interactive.css are the custom stylesheets;
+           the rest come with the template
+  js/      mario.js builds the example explorer and the teaser quiz,
+           results.js the result charts and tables,
+           augment.js and viewer3d.js the 3D view augmentation
+  data/    examples.json, the questions the explorer shows;
+           results.json, the paper's numbers;
+           scenes.json and example_scenes.json, the 3D scenes
   images/  figures/ and tables/ are cropped from the paper at 600 dpi,
            tasks/ holds the agent views used by the explorer
+  media/   one folder per scene: agent views, point cloud and ViewCrafter videos
 ```
 
-Tables and figures are images taken from the paper rather than rebuilt in HTML,
-so the numbers on the page always match the numbers in the PDF.
+Tables 1 to 4 are rebuilt in HTML from the paper's LaTeX source, and their
+numbers were checked against the PDF. If the data can't load, Table 2 and the
+augmentation table fall back to the images from the paper. Figures are images
+cropped from the paper.
+
+The 3D views load three.js r128 from a CDN, so they need an internet connection.
 
 The explorer shows ten benchmark questions together with the answers four
 models actually gave. Five questions use real-world scenes and five use
