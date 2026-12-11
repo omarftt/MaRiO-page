@@ -44,8 +44,11 @@ a { color: var(--a1); }
 .publication-authors .author-block { display: inline-block; margin: 0 .1rem; }
 .publication-authors.affiliations { font-size: 16px; color: var(--muted); margin-top: .25rem; }
 .eql-cntrb { font-size: 13px; color: var(--faint); margin-top: .25rem; }
-.logo-row { margin: 1.1rem 0 .9rem; }
-.logo-row img { height: 52px; width: auto; }
+.logo-row {
+  margin: 1.1rem 0 .9rem; display: flex; justify-content: center; align-items: center;
+  gap: 2rem; flex-wrap: wrap;
+}
+.logo-row img { height: 56px; width: auto; }
 .venue {
   font-family: var(--title-font); font-size: 18.4px; font-weight: 700;
   color: var(--ink); margin-bottom: 1.1rem;
